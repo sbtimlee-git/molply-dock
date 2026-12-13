@@ -15,8 +15,8 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from dockstudio.pdb import download_structure
-from dockstudio.ppi import (
+from molply_dock.pdb import download_structure
+from molply_dock.ppi import (
     ExitVectorConstraint,
     PPIDockingEngine,
     evaluate_ppi_interface,

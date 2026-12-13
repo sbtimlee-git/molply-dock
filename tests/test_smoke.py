@@ -1,15 +1,15 @@
-"""Fast smoke tests for DockStudio core modules (no slow docking required)."""
+"""Fast smoke tests for MolPly-Dock core modules (no slow docking required)."""
 
 from pathlib import Path
 import zipfile
 
-from dockstudio.docking import parse_smiles_text
-from dockstudio.ligand import (
+from molply_dock.docking import parse_smiles_text
+from molply_dock.ligand import (
     compute_ligand_properties,
     mol_to_png_data_uri,
     prepare_ligand_from_smiles,
 )
-from dockstudio.md import build_md_export_bundle
+from molply_dock.md import build_md_export_bundle
 
 
 def test_ligand_prep_ionization_and_md_bundle(tmp_path: Path) -> None:

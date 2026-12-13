@@ -6,9 +6,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from dockstudio.ligand import enumerate_metal_zbg_states, enumerate_ph_microstates
-from dockstudio.md import analyze_md_trajectory, read_dcd_frames
-from dockstudio.ppi import refine_complex_interface_openmm
+from molply_dock.ligand import enumerate_metal_zbg_states, enumerate_ph_microstates
+from molply_dock.md import analyze_md_trajectory, read_dcd_frames
+from molply_dock.ppi import refine_complex_interface_openmm
 
 
 # ---------------------------------------------------------------------------
@@ -242,9 +242,9 @@ def test_openmm_interface_refinement_mini_complex(tmp_path: Path):
 # ---------------------------------------------------------------------------
 def test_vinardo_and_batch_single_pass_map_reuse(tmp_path: Path):
     """Verify Vinardo scoring and single-pass shared grid-map reuse in run_batch_docking on 1HSG."""
-    from dockstudio.docking import BatchCandidateInput, VinaDockingEngine, run_batch_docking
-    from dockstudio.ligand import prepare_ligand_from_smiles
-    from dockstudio.pdb import prepare_receptor
+    from molply_dock.docking import BatchCandidateInput, VinaDockingEngine, run_batch_docking
+    from molply_dock.ligand import prepare_ligand_from_smiles
+    from molply_dock.pdb import prepare_receptor
 
     rec = prepare_receptor("1HSG", work_dir=tmp_path / "1hsg", ph=7.4)
     # 1. Single Vinardo docking test (fast exhaustiveness=2)
@@ -295,7 +295,7 @@ def test_vinardo_and_batch_single_pass_map_reuse(tmp_path: Path):
 
 def test_protac_multi_linker_screening_5t35(tmp_path: Path):
     """Verify PROTAC multi-linker batch screening shares one Holo-PPI pool and ranks linkers."""
-    from dockstudio.protac import BUILTIN_LINKERS, prepare_5t35_example, screen_protac_linkers
+    from molply_dock.protac import BUILTIN_LINKERS, prepare_5t35_example, screen_protac_linkers
 
     ex = prepare_5t35_example(tmp_path / "ex_5t35")
     res = screen_protac_linkers(

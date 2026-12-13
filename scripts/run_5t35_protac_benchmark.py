@@ -12,10 +12,10 @@ from rdkit.Chem import AllChem
 from rdkit.Geometry import Point3D
 from scipy.spatial.transform import Rotation
 
-from dockstudio.md import build_md_export_bundle
-from dockstudio.pdb import download_structure
-from dockstudio.ppi import extract_chain_pdb, load_protein_structure
-from dockstudio.protac import PROTACDockingPipeline
+from molply_dock.md import build_md_export_bundle
+from molply_dock.pdb import download_structure
+from molply_dock.ppi import extract_chain_pdb, load_protein_structure
+from molply_dock.protac import PROTACDockingPipeline
 
 MZ1_SMILES = (
     "Cc1c(sc-2c1C(=N[C@H](c3n2c(nn3)C)CC(=O)NCCOCCOCCOCC(=O)"

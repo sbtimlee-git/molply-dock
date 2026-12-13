@@ -7,7 +7,7 @@ from rdkit.Chem import AllChem
 from rdkit.Geometry import Point3D
 from scipy.spatial import cKDTree
 
-from dockstudio.protac import (
+from molply_dock.protac import (
     BUILTIN_LINKERS,
     fit_protac_to_holo_pose,
     join_warheads_with_linker,
@@ -68,7 +68,7 @@ def test_linker_joining_and_constrained_3d_fit() -> None:
     assert fitted.linker_clashes == 0
 
     # Verify granular interaction breakdown separates Warhead A, Warhead B, and Linker
-    from dockstudio.protac import analyze_ligand_protein_contacts, analyze_protac_interactions
+    from molply_dock.protac import analyze_ligand_protein_contacts, analyze_protac_interactions
 
     conf = fitted.mol_h.GetConformer()
     # Place 3 synthetic protein residues near Warhead A, Warhead B, and Linker respectively

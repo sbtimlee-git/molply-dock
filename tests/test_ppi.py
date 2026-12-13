@@ -1,9 +1,9 @@
-"""Fast unit tests for DockStudio Step A PPI scoring and constrained sampling."""
+"""Fast unit tests for MolPly-Dock Step A PPI scoring and constrained sampling."""
 
 from pathlib import Path
 import numpy as np
 
-from dockstudio.ppi import (
+from molply_dock.ppi import (
     ExitVectorConstraint,
     PPIDockingEngine,
     evaluate_ppi_interface,

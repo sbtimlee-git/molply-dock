@@ -7,10 +7,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from dockstudio.docking import VinaDockingEngine
-from dockstudio.ligand import prepare_ligand_from_smiles
-from dockstudio.md import build_md_export_bundle
-from dockstudio.pdb import prepare_receptor
+from molply_dock.docking import VinaDockingEngine
+from molply_dock.ligand import prepare_ligand_from_smiles
+from molply_dock.md import build_md_export_bundle
+from molply_dock.pdb import prepare_receptor
 
 
 def main() -> int:

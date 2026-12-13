@@ -8,17 +8,17 @@ from pathlib import Path
 from rdkit import Chem
 from rdkit.Chem import AllChem
 
-from dockstudio.docking import (
+from molply_dock.docking import (
     augment_vina_maps_for_metals,
     detect_metal_coordination_sites,
 )
-from dockstudio.ligand import enumerate_ph_microstates, recommended_exhaustiveness
-from dockstudio.md import (
+from molply_dock.ligand import enumerate_ph_microstates, recommended_exhaustiveness
+from molply_dock.md import (
     build_colab_md_notebook_json,
     build_md_export_bundle,
     load_ensemble_from_structures,
 )
-from dockstudio.pdb import (
+from molply_dock.pdb import (
     count_sidechain_torsions,
     evaluate_torsion_budget,
     inspect_structure_metadata,
@@ -205,7 +205,7 @@ def test_colab_notebook_and_multiframe_ensemble_loader(tmp_path: Path) -> None:
             "receptor_prepared.pdb",
             "ligand_pose.sdf",
             "run_openmm_md.py",
-            "DockStudio_OpenMM_MD_Colab.ipynb",
+            "MolPly-Dock_OpenMM_MD_Colab.ipynb",
         }.issubset(names)
 
     ens = load_ensemble_from_structures([pdb_file], work_dir=tmp_path / "ens_load", max_frames_per_file=4)
@@ -216,7 +216,7 @@ def test_colab_notebook_and_multiframe_ensemble_loader(tmp_path: Path) -> None:
 
 def test_i18n_kr_en_helpers() -> None:
     import re
-    from dockstudio.i18n import (
+    from molply_dock.i18n import (
         LANG_EN,
         LANG_KR,
         format_complexity_warn,
